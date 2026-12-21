@@ -1,2 +1,16 @@
-/kernel
-/data
+# personal work: never committed
+/data/
+/notebooks/
+/scripts/
+/kernel/
+
+__pycache__/
+.ipynb_checkpoints/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.agents/board/
+.claude/settings.local.json
+.claude/worktrees/
+.env

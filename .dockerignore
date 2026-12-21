@@ -1,10 +1,5 @@
-.DS_Store
-.git
-.git/*
-.gitattributes
-.gitignore
-.build-images.bat
-.build-images.sh
-*.md
-Dockerfile
-docker-compose.yaml
+# only these are needed to build the image; the project itself is mounted at run time
+*
+!docker/
+!pyproject.toml
+!uv.lock
