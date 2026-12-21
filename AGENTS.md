@@ -9,13 +9,15 @@ Read first: [README.md](README.md), then [How it works](docs/how-it-works.md), w
 ## Commands
 
 ```bash
-docker compose run --build --rm python bash docker/check.sh   # must pass before every commit
+docker compose run --build --rm python bash docker/check.sh   # before a commit, see below
 docker compose up -d                                        # start
 docker compose exec python zsh                                # enter
 ```
 
 ## Rules
 
+- Check what the change can break, no more. Only manuals (`*.md`, `LICENSE`): no check. Anything else: the check above,
+  once, before the commit. While working, or when it grows slow: only the part that you touch.
 - Never invent: say what you assumed or did not check. Errors are never hidden.
 - Reuse before writing; remove what a change leaves unused. The simplest thing that works.
 - Files with `eol=lf` (scripts, Dockerfile) must stay so, or they break in the container.
