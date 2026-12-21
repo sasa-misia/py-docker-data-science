@@ -1,0 +1,76 @@
+{
+    "name": "Python Data Science",
+    "dockerComposeFile": "../compose.yaml",
+    "service": "python",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "pyuser",
+    "overrideCommand": false,
+
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "zsh",
+                "terminal.integrated.profiles.linux": { "zsh": { "path": "/bin/zsh" } },
+
+                "python.defaultInterpreterPath": "/opt/venv/bin/python",
+                "python.testing.pytestEnabled": true,
+                "notebook.formatOnSave.enabled": true,
+
+                "debug.inlineValues": "on",
+                "debug.toolBarLocation": "docked",
+
+                "editor.formatOnSave": true,
+                "files.eol": "\n",
+
+                "[python]": {
+                    "editor.defaultFormatter": "charliermarsh.ruff",
+                    "editor.rulers": [88],
+                    "editor.codeActionsOnSave": { "source.organizeImports": "explicit" }
+                },
+                "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+                "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+                "[yaml]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+                "[markdown]": {
+                    "editor.defaultFormatter": "esbenp.prettier-vscode",
+                    "files.trimTrailingWhitespace": false
+                },
+                "workbench.editorAssociations": {
+                    "*.md": "default",
+                    "*.csv": "default"
+                }
+            },
+            "extensions": [
+                // Python: IntelliSense, debugger with variable inspection, formatting, linting, types
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-python.debugpy",
+                "charliermarsh.ruff",
+                "ms-python.mypy-type-checker",
+                "njpwerner.autodocstring",
+
+                // notebooks (with the Variables panel) and DataFrame viewer, also while debugging
+                "ms-toolsai.jupyter",
+                "ms-toolsai.datawrangler",
+
+                // data: CSV as a coloured text or as a table
+                "mechatroner.rainbow-csv",
+                "janisdd.vscode-edit-csv",
+
+                // previews: Word, Excel, PowerPoint, PDF, SVG (PNG and JPG are built into VS Code)
+                "cweijan.vscode-office",
+                "jock.svg",
+
+                // formatting and linting
+                "esbenp.prettier-vscode",
+                "redhat.vscode-yaml",
+                "tamasfe.even-better-toml",
+                "usernamehw.errorlens",
+
+                // git and Docker
+                "eamodio.gitlens",
+                "mhutchie.git-graph",
+                "ms-azuretools.vscode-containers"
+            ]
+        }
+    }
+}

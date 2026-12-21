@@ -1,0 +1,140 @@
+# Libraries of the three images. After a change run `uv lock` and rebuild (docs/libraries.md).
+[project]
+name = "python-ds"
+version = "2.0.0"
+description = "Python data science environment in Docker"
+requires-python = "==3.13.*"
+dependencies = [] # each image is a dependency group below
+
+[dependency-groups]
+# Tables, statistics, charts and notebooks: enough for most analyses.
+small = [
+    # data
+    "duckdb>=2.0", # SQL on files and DataFrames
+    "numpy>=2.2",
+    "openpyxl>=3.1", # Excel files
+    "pandas>=3",
+    "polars>=2.0", # fast DataFrames
+    "pyarrow>=24", # Parquet files
+    # science and machine learning
+    "scikit-learn>=1.8",
+    "scipy>=1.16",
+    # charts
+    "matplotlib>=3.11",
+    "pillow>=12",
+    "seaborn>=0.13",
+    # notebooks and kernels
+    "ipykernel>=6.29",
+    "ipywidgets>=8",
+    "jupyterlab>=4.7",
+    "spyder-kernels>=3.1,<3.2.0a0", # 3.2 is still an alpha
+    # development
+    "pytest>=9",
+    "python-dotenv>=1.2",
+    "ruff>=0.17", # formatter, import sorter and linter
+    "tqdm>=4.70",
+]
+
+# Adds modelling, documents, databases and small web apps.
+normal = [
+    { include-group = "small" },
+    # modelling
+    "lightgbm>=4.7",
+    "optuna>=5",
+    "shap>=0.54", # explains the models
+    "statsmodels>=0.15",
+    "sympy>=1.14",
+    "xgboost>=3.5",
+    # charts and apps
+    "plotly>=7",
+    "streamlit>=1.69",
+    # data quality
+    "pandera>=0.37",
+    # text and documents
+    "pdfplumber>=0.11", # text and tables from PDF
+    "pymupdf>=2",
+    "python-docx>=1.2",
+    "spacy>=3.8",
+    # web and APIs
+    "beautifulsoup4>=4.15",
+    "fastapi>=0.168",
+    "httpx>=0.29",
+    "pydantic>=2.14",
+    "uvicorn>=0.58",
+    # databases
+    "psycopg[binary]>=3.3", # PostgreSQL
+    "sqlalchemy>=2.1",
+    # development
+    "hypothesis>=6.177",
+    "mypy>=2.5",
+    "pytest-cov>=7",
+    "pyyaml>=6",
+    "rich>=15",
+    "typer>=0.29",
+]
+
+# Adds deep learning, language models, audio, images and big data.
+large = [
+    { include-group = "normal" },
+    # deep learning and language models
+    "accelerate>=1.16",
+    "datasets>=5",
+    "gradio>=6",
+    "langchain>=1.7",
+    "sentence-transformers>=6",
+    "tensorflow>=2.22",
+    "torch>=2.16",
+    "torchvision>=0.29",
+    "transformers>=5",
+    # machine learning
+    "catboost>=1.2",
+    "imbalanced-learn>=0.14",
+    "mlflow>=3.19",
+    "umap-learn>=0.6",
+    # time series
+    "prophet>=1.6",
+    # audio and images
+    "librosa>=1.1",
+    "opencv-python-headless>=5",
+    "scikit-image>=0.26",
+    "soundfile>=0.14",
+    # optimisation, graphs, maps
+    "cvxpy>=1.10",
+    "geopandas>=1.2",
+    "networkx>=3.7",
+    "numba>=0.68",
+    # big data
+    "dask[complete]>=2026.11",
+    "h5py>=3.14",
+    # web scraping
+    "scrapy>=2.20",
+]
+
+[tool.uv]
+package = false # an environment, not a library to publish
+default-groups = ["normal"]
+# the container is always Linux: Intel/AMD computers and Apple Silicon Macs
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+
+# XGBoost asks for this 300 MB library, used only to train on several GPUs.
+override-dependencies = ["nvidia-nccl-cu13 ; sys_platform == 'never'"]
+
+# The container has no GPU access, so the CUDA files would be gigabytes of dead weight.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP"] # import order, likely bugs, modern syntax
+ignore = ["EXE002"] # on Windows every mounted file looks executable

@@ -1,0 +1,46 @@
+name: python-ds
+
+x-common: &common
+  image: python-ds:${VARIANT:-normal}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  init: true
+  restart: unless-stopped
+  volumes:
+    - .:/workspace # the whole project, so every edit is kept on the host
+    - zsh-history:/commandhistory
+
+services:
+  # development container and Spyder/Jupyter kernel
+  python:
+    <<: *common
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        VARIANT: ${VARIANT:-normal} # small, normal or large: set it in .env
+        USER_UID: ${USER_UID:-1000} # on Linux, your own `id -u`
+        USER_GID: ${USER_GID:-1000} # on Linux, your own `id -g`
+    container_name: python-ds
+    hostname: python-ds # shown in the terminal prompt
+    ports: # only this computer can reach the kernel
+      - "127.0.0.1:8888-8892:8888-8892"
+    command: start-kernel
+
+  # JupyterLab in the browser, on request: docker compose --profile lab up
+  jupyterlab:
+    <<: *common
+    container_name: python-ds-lab
+    hostname: python-ds-lab
+    profiles: ["lab"]
+    depends_on: ["python"] # which builds the shared image
+    ports:
+      - "127.0.0.1:8900:8900"
+    command: jupyter lab --ip=0.0.0.0 --port=8900 --no-browser
+
+volumes:
+  zsh-history:
+
+networks:
+  default:
+    name: python-ds

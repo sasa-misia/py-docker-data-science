@@ -1,0 +1,20 @@
+# zsh configuration of the development container (Oh My Zsh)
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+
+# the image is rebuilt to update Oh My Zsh, so never ask at startup
+zstyle ':omz:update' mode disabled
+
+plugins=(git colored-man-pages command-not-found history-substring-search zsh-autosuggestions zsh-syntax-highlighting)
+source "$ZSH/oh-my-zsh.sh"
+
+# history lives in a Docker volume, so it survives a rebuild of the container
+HISTFILE=/commandhistory/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
+
+# show the container name, so this terminal is never confused with the host's
+PROMPT="%F{magenta}[%m]%f $PROMPT"
+
+alias ll='ls -lah --color=auto'

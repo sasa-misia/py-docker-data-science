@@ -1,2 +1,3 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# LF everywhere: these files run inside a Linux container, even when checked out on Windows
+* text=auto eol=lf
+*.bat text eol=crlf
