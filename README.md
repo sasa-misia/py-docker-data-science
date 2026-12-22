@@ -30,3 +30,5 @@ The first time it downloads and builds the image, which takes some minutes.
 | Know how the project is made | [How it works](docs/how-it-works.md) |
 | Change the project | [Contributing](CONTRIBUTING.md) |
 | See what changed | [Changelog](CHANGELOG.md) |
+
+Free to use, change and share: [MIT licence](LICENSE).

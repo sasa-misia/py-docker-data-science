@@ -6,6 +6,7 @@ What users notice, newest first.
 
 ### Added
 
+- MIT licence.
 - VS Code environment with debugger, variable viewer, tables, CSV, Office, PDF and picture previews.
 - zsh with Oh My Zsh, suggestions and colours.
 - JupyterLab on request.
