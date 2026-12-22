@@ -4,9 +4,10 @@ name: check
 on:
   workflow_dispatch:
   pull_request:
+    paths-ignore: ["**.md", "LICENSE"] # nothing to run for manuals
   push:
     branches: [main]
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", "LICENSE"]
 
 permissions:
   contents: read

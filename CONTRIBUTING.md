@@ -5,7 +5,7 @@ You need only Docker.
 1. Create a branch.
 2. Change what you need. To add libraries see [Libraries](docs/libraries.md); to know which file does what,
    [How it works](docs/how-it-works.md).
-3. Run the check: locked versions, format, every library, an example, the kernel, the terminal.
+3. Changed only manuals? Skip this. Otherwise run the check: locked versions, format, every library, an example, the kernel, the terminal.
 
    ```bash
    docker compose run --build --rm python bash docker/check.sh
